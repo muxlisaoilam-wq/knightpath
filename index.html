@@ -1476,7 +1476,7 @@ return{load,show(){size();title();draw(0);root.classList.add('on')},async play(c
 /* ================= brauzer va Telegram =================
    Ilovadagi server kodi (net.js) shu yerda ham o'zi ishlaydi, bu yerda faqat Firebase'ni ulash,
    Telegram ichida Gmail bilan kirish va Telegram oynasi sozlanadi */
-const WURL='https://muxlisaoilam-wq.github.io/knightpath/',WBOT='';/* bot ochilgach: bot nomi, @ belgisiz */
+const WURL='https://muxlisaoilam-wq.github.io/knightpath/',WBOT='KnightPath_bot';
 const TGW=(()=>{try{const w=window.Telegram&&Telegram.WebApp;return w&&w.initData?w:null}catch(e){return null}})();
 let WRD=0,WNS=0;
 function FBH(){if(WRD)return firebase;WNS=1;return null}
@@ -1493,7 +1493,7 @@ function whGo(){return new Promise((ok,no)=>{const R=crypto.getRandomValues(new 
   dlg(`<div class="si lgs lg">${LGI.g}</div><h2>Google</h2><p>Brauzer ochiladi. Gmail hisobingizni tanlang va shu yerga qayting.</p><p>Brauzerda ham shu raqam turishi kerak:</p><div class="kod" data-nt="1">${[...String(n)].map(c=>`<b>${c}</b>`).join('')}</div><button class="go" data-a="o">Brauzerni ochish</button><button class="no" data-a="c">Bekor qilish</button>`,a=>{if(a==='o')TGW.openLink(whUrl(k),{try_browser:'chrome'});else end(no,{code:'auth/cancelled'})},1)}).catch(e=>end(no,e))})}
 /* Telegram oynani qayta yuklab yuborsa, boshlangan kirish yo'qolmaydi */
 function whRes(){const [k,t]=whGt().split('|');if(!TGW||!k)return;whSt('');const u=firebase.auth().currentUser;if(!u||!u.isAnonymous||Date.now()-t>59e4)return;const go=()=>{if(!NXF){setTimeout(go,300);return}nxGet('ho/'+k).then(v=>{if(!v||!v.t)return;nxR('ho/'+k).remove().catch(()=>{});return firebase.auth().signInWithCredential(whCr(v.t)).then(r=>nxUs(r,'g')).then(q=>{if(!O.nm&&q.n){O.nm=String(q.n).slice(0,16);save()}if($('gtp')&&GTS===1)gtp(2)})}).catch(()=>{})};go()}
-if(TGW&&window.firebase){firebase.auth().signInWithPopup=()=>whGo().then(t=>firebase.auth().signInWithCredential(whCr(t)));firebase.User.prototype.reauthenticateWithPopup=function(){return whGo().then(t=>this.reauthenticateWithCredential(whCr(t)))}}
+if(TGW&&window.firebase)try{firebase.auth().signInWithPopup=()=>whGo().then(t=>firebase.auth().signInWithCredential(whCr(t)));firebase.auth().onAuthStateChanged(u=>{if(u)u.reauthenticateWithPopup=()=>whGo().then(t=>u.reauthenticateWithCredential(whCr(t)))})}catch(e){console.error(e)}
 /* ---------- do'stni havola bilan chaqirish ---------- */
 const WTX=c=>`${tr('Knight Path’da men bilan o‘ynang!')} ${tr('Kod: '+c)}`;
 function wshare(c){const u=WBOT?`https://t.me/${WBOT}?startapp=k${c}`:`${WURL}?k=${c}`;if(TGW){TGW.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(u)}&text=${encodeURIComponent(WTX(c))}`);return}
